@@ -3,8 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IMT Finance Curriculum Audit — AY 2025-26</title>
+<title>IMT Finance Hub — Curriculum Audit & IIM Benchmark</title>
 <style>
+/* ===== SITE NAV ===== */
+#site-nav {
+  position: sticky; top: 0; z-index: 300;
+  background: #0d1f33; display: flex; align-items: center;
+  padding: 0 20px; gap: 4px; height: 42px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+#site-nav .site-title {
+  font-size: 12px; color: rgba(255,255,255,0.5); font-weight: 600;
+  letter-spacing: 0.8px; text-transform: uppercase; margin-right: 12px;
+  white-space: nowrap;
+}
+.nav-btn {
+  padding: 6px 16px; border-radius: 20px; border: 1.5px solid rgba(255,255,255,0.2);
+  background: transparent; color: rgba(255,255,255,0.6); cursor: pointer;
+  font-size: 12px; font-weight: 600; transition: all 0.2s; white-space: nowrap;
+}
+.nav-btn:hover { color: white; border-color: rgba(255,255,255,0.5); }
+.nav-btn.active { background: #e8a020; border-color: #e8a020; color: white; }
+
+/* ===== IMT (base) styles — keep exactly as-is ===== */
+
   :root {
     --primary: #1a3a5c;
     --accent: #e8a020;
@@ -122,10 +144,127 @@
   .msec ul { margin-left: 16px; }
   .msec ul li { margin-bottom: 5px; font-size: 13px; line-height: 1.5; }
   .chip { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; background: #fef0ee; border: 1px solid #f5c0b8; color: var(--overlap); margin: 2px; font-weight: 600; }
+
+
+/* ===== IIM unique CSS variables ===== */
+:root {
+  --iima: #003f7f; --iima-bg: #e8f0fb;
+  --iimb: #7b1d1d; --iimb-bg: #fdf0f0;
+  --iimc: #1a5c38; --iimc-bg: #e8f7ed;
+  --core: #2d6a4f; --core-bg: #d8f3dc;
+  --elec: #e07020; --elec-bg: #fff3e8;
+}
+/* IIM view — override primary colour slightly */
+#view-iim { --primary: #1a2e44; }
+
+/* ===== IIM-unique component styles ===== */
+
+
+  .header { background: var(--primary); color: white; padding: 18px 28px; display: flex; align-items: center; justify-content: space-between; sticky-top: 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
+  .header h1 { font-size: 20px; font-weight: 700; }
+  .header .sub { font-size: 12px; color: #aabdd0; margin-top: 2px; }
+  .header-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge { padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+  .badge-a { background: var(--iima); color: white; }
+  .badge-b { background: var(--iimb); color: white; }
+  .badge-c { background: var(--iimc); color: white; }
+  .badge-note { background: var(--accent); color: white; }
+
+  .tabs { background: var(--primary); display: flex; padding: 0 28px; border-top: 1px solid rgba(255,255,255,0.15); overflow-x: auto; }
+  .tab { padding: 10px 18px; color: rgba(255,255,255,0.6); cursor: pointer; font-size: 13px; font-weight: 500; border-bottom: 3px solid transparent; transition: all 0.2s; white-space: nowrap; }
+  .tab:hover { color: white; }
+  .tab.active { color: white; border-bottom-color: var(--accent); }
+
+  .content { padding: 24px 28px; max-width: 1500px; margin: 0 auto; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* ---- OVERVIEW CARDS ---- */
+  .iim-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 24px; }
+  @media(max-width:900px) { .iim-grid { grid-template-columns: 1fr; } }
+  .iim-card { border: 2px solid; border-radius: 12px; overflow: hidden; }
+  .iim-card.a { border-color: var(--iima); }
+  .iim-card.b { border-color: var(--iimb); }
+  .iim-card.c { border-color: var(--iimc); }
+  .iim-card-head { padding: 14px 18px; color: white; }
+  .iim-card.a .iim-card-head { background: var(--iima); }
+  .iim-card.b .iim-card-head { background: var(--iimb); }
+  .iim-card.c .iim-card-head { background: var(--iimc); }
+  .iim-card-head h3 { font-size: 16px; font-weight: 700; }
+  .iim-card-head .tagline { font-size: 11px; opacity: 0.8; margin-top: 3px; }
+  .iim-card-body { padding: 14px 18px; }
+  .stat-row { display: flex; justify-content: space-between; font-size: 12px; padding: 4px 0; border-bottom: 1px solid var(--border); }
+  .stat-row:last-child { border-bottom: none; }
+  .stat-val { font-weight: 700; color: var(--primary); }
+
+  /* ---- COURSE TABLES ---- */
+  .course-type-label { display: inline-block; padding: 2px 9px; border-radius: 8px; font-size: 11px; font-weight: 600; }
+  .lbl-core { background: var(--core-bg); color: var(--core); }
+  .lbl-elec { background: var(--elec-bg); color: var(--elec); }
+
+  .inst-col-a { background: var(--iima-bg); }
+  .inst-col-b { background: var(--iimb-bg); }
+  .inst-col-c { background: var(--iimc-bg); }
+
+  .dot-yes { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .dot-1 { background: #2d6a4f; }
+  .dot-2 { background: #b5d99c; }
+  .dot-0 { background: #e0e0e0; }
+
+  /* ---- COMPARISON MATRIX ---- */
+  .matrix-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .matrix-table th { background: var(--primary); color: white; padding: 8px 10px; text-align: center; font-weight: 600; }
+  .matrix-table th.concept-col { text-align: left; min-width: 200px; }
+  .matrix-table td { padding: 6px 10px; border: 1px solid var(--border); text-align: center; vertical-align: middle; }
+  .matrix-table td.concept-name { text-align: left; font-weight: 500; color: var(--text); background: var(--light); }
+  .matrix-table td.concept-name .cluster { font-size: 10px; color: var(--muted); display: block; }
+  .cell-all { background: #d8f3dc; font-weight: 700; color: #1a5c38; font-size: 13px; }
+  .cell-ab { background: #e8f0fb; color: var(--iima); font-weight: 700; }
+  .cell-ac { background: #e8f7ed; color: var(--iimc); font-weight: 700; }
+  .cell-bc { background: #fdf0f0; color: var(--iimb); font-weight: 700; }
+  .cell-only-a { background: #d0e4ff; color: #002a60; font-size: 11px; }
+  .cell-only-b { background: #ffe0e0; color: #7b1d1d; font-size: 11px; }
+  .cell-only-c { background: #c3f0d0; color: #1a5c38; font-size: 11px; }
+  .cell-none { background: #f5f5f5; color: #ccc; }
+
+  /* ---- GAP / UNIQUE ---- */
+  .inst-chip { font-size: 10px; padding: 2px 8px; border-radius: 8px; font-weight: 600; }
+  .chip-a { background: var(--iima-bg); color: var(--iima); }
+  .chip-b { background: var(--iimb-bg); color: var(--iimb); }
+  .chip-c { background: var(--iimc-bg); color: var(--iimc); }
+  .chip-imt { background: #fff3e0; color: #8a4000; }
+
+  /* ---- IMT COMPARISON ---- */
+  .compare-row { display: grid; grid-template-columns: 200px 1fr 1fr 1fr 1fr; gap: 0; border-bottom: 1px solid var(--border); }
+  .compare-row:first-child { font-weight: 700; background: var(--primary); color: white; border-radius: 8px 8px 0 0; }
+  .compare-cell { padding: 10px 12px; font-size: 12px; border-right: 1px solid var(--border); }
+  .compare-cell:last-child { border-right: none; }
+  .check { color: #2d6a4f; font-weight: 700; }
+  .cross { color: #c0392b; }
+  .partial { color: #e07020; font-weight: 600; }
+
+
+/* ===== Filter buttons (shared) ===== */
+.filter-btn{padding:6px 14px;border:1.5px solid var(--border);border-radius:20px;background:white;font-size:12px;cursor:pointer;font-weight:500;transition:all 0.15s}
+.filter-btn:hover{background:var(--light)}
+.filter-btn.active{background:var(--primary);color:white;border-color:var(--primary)}
+
+/* ===== Sticky headers sit below site-nav ===== */
+#view-imt .header,
+#view-iim .header { top: 42px; }
 </style>
 </head>
 <body>
 
+<!-- ===== SITE NAV ===== -->
+<div id="site-nav">
+  <span class="site-title">🎓 Finance Hub</span>
+  <button class="nav-btn active" id="nav-imt" onclick="switchView('imt')">📊 IMT Hyderabad — Curriculum Audit</button>
+  <button class="nav-btn" id="nav-iim" onclick="switchView('iim')">🏛 IIM A, B &amp; C — Benchmark Analysis</button>
+</div>
+
+<!-- ===== IMT VIEW ===== -->
+<div id="view-imt">
 <div class="header">
   <div>
     <h1>📊 IMT Finance Curriculum Audit</h1>
@@ -133,7 +272,7 @@
   </div>
   <div class="header-right">
     <span class="badge-count">15 Courses</span>
-    <span class="badge-count" style="background:#d94f3d">11 Overlaps</span>
+    <span class="badge-count" style="background:#d94f3d">12 Overlaps</span>
     <span class="badge-count" style="background:#2e7d32">10 Gaps</span>
   </div>
 </div>
@@ -157,7 +296,7 @@
     <div class="stat-card"><div class="stat-num">11</div><div class="stat-label">Elective Courses</div></div>
     <div class="stat-card"><div class="stat-num">9</div><div class="stat-label">Faculty</div></div>
     <div class="stat-card"><div class="stat-num">280+</div><div class="stat-label">Total Sessions</div></div>
-    <div class="stat-card"><div class="stat-num">11</div><div class="stat-label">Concept Overlaps</div></div>
+    <div class="stat-card"><div class="stat-num">12</div><div class="stat-label">Concept Overlaps</div></div>
   </div>
 
   <div class="filter-bar">
@@ -249,8 +388,367 @@
     <div id="modal-body"></div>
   </div>
 </div>
+</div><!-- /view-imt -->
+
+<!-- ===== IIM VIEW ===== -->
+<div id="view-iim" style="display:none">
+<div class="header">
+  <div>
+    <h1>IIM Finance Curriculum Benchmark</h1>
+    <div class="sub">Comparative analysis of Finance courses — IIM A, B & C (PGP / MBA Programme)</div>
+  </div>
+  <div class="header-badges">
+    <span class="badge badge-a">IIM Ahmedabad</span>
+    <span class="badge badge-b">IIM Bangalore</span>
+    <span class="badge badge-c">IIM Calcutta</span>
+    <span class="badge badge-note">AY 2024-25</span>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('overview',this)">📊 Overview</div>
+  <div class="tab" onclick="showTab('courses',this)">📚 Course Catalogue</div>
+  <div class="tab" onclick="showTab('matrix',this)">🗺 Concept Matrix</div>
+  <div class="tab" onclick="showTab('unique',this)">🌟 Unique &amp; Gaps</div>
+  <div class="tab" onclick="showTab('imt',this)">⚖️ vs IMT Hyderabad</div>
+</div>
+
+<div class="content">
+
+<!-- ====== OVERVIEW ====== -->
+<div id="iim-panel-overview" class="panel active">
+  <div class="info-note">
+    <strong>Data Source &amp; Scope:</strong> Based on publicly available PGP curriculum information from IIMA Course Catalogue, IIMB PGP Electives page, and IIMC PGP Academic Curriculum (2024-25). Core courses are Year-1 compulsory; Electives are Year-2 optional finance-area courses. Course counts may vary slightly by year.
+  </div>
+  <div class="iim-grid">
+    <div class="iim-card a">
+      <div class="iim-card-head">
+        <h3>IIM Ahmedabad (IIMA)</h3>
+        <div class="tagline">Established 1961 · Vastrapur, Ahmedabad</div>
+      </div>
+      <div class="iim-card-body">
+        <div class="stat-row"><span>Programme</span><span class="stat-val">PGP (2-Year MBA)</span></div>
+        <div class="stat-row"><span>Finance Core (Yr 1)</span><span class="stat-val">3 courses</span></div>
+        <div class="stat-row"><span>Finance Electives (Yr 2)</span><span class="stat-val">24 courses</span></div>
+        <div class="stat-row"><span>Finance Area Emphasis</span><span class="stat-val">Broadest elective menu</span></div>
+        <div class="stat-row"><span>Distinctive Feature</span><span class="stat-val">Applied value investing, AI/ML in Finance, Microfinance</span></div>
+        <div class="stat-row"><span>Elective Selection</span><span class="stat-val">Bidding system (second year)</span></div>
+        <div class="stat-row"><span>Approx. Intake</span><span class="stat-val">~400 per year</span></div>
+      </div>
+    </div>
+    <div class="iim-card b">
+      <div class="iim-card-head">
+        <h3>IIM Bangalore (IIMB)</h3>
+        <div class="tagline">Established 1973 · Bannerghatta Road, Bengaluru</div>
+      </div>
+      <div class="iim-card-body">
+        <div class="stat-row"><span>Programme</span><span class="stat-val">PGP (2-Year MBA)</span></div>
+        <div class="stat-row"><span>Finance Core (Yr 1)</span><span class="stat-val">3 courses</span></div>
+        <div class="stat-row"><span>Finance Electives (Yr 2)</span><span class="stat-val">13 courses</span></div>
+        <div class="stat-row"><span>Finance Area Emphasis</span><span class="stat-val">Strong capital markets focus</span></div>
+        <div class="stat-row"><span>Distinctive Feature</span><span class="stat-val">Global Securities, Real Estate, New Enterprise Financing</span></div>
+        <div class="stat-row"><span>Elective Selection</span><span class="stat-val">Bidding system — largest no. of electives in India</span></div>
+        <div class="stat-row"><span>Approx. Intake</span><span class="stat-val">~400 per year</span></div>
+      </div>
+    </div>
+    <div class="iim-card c">
+      <div class="iim-card-head">
+        <h3>IIM Calcutta (IIMC)</h3>
+        <div class="tagline">Established 1961 · Joka, Kolkata</div>
+      </div>
+      <div class="iim-card-body">
+        <div class="stat-row"><span>Programme</span><span class="stat-val">MBA / PGDM (2-Year)</span></div>
+        <div class="stat-row"><span>Finance Core (Yr 1)</span><span class="stat-val">4 courses</span></div>
+        <div class="stat-row"><span>Finance Electives (Yr 2)</span><span class="stat-val">~15 courses</span></div>
+        <div class="stat-row"><span>Finance Area Emphasis</span><span class="stat-val">Quantitative depth &amp; markets</span></div>
+        <div class="stat-row"><span>Distinctive Feature</span><span class="stat-val">Quantitative Finance, Asset Pricing, Financial Econometrics</span></div>
+        <div class="stat-row"><span>Elective Selection</span><span class="stat-val">60–80 total electives offered across all areas</span></div>
+        <div class="stat-row"><span>Approx. Intake</span><span class="stat-val">~480 per year</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-box">
+    <div class="sec-header">
+      <h2>📈 Programme Structure Comparison</h2>
+      <p>How each IIM organises the finance curriculum across the two-year PGP</p>
+    </div>
+    <div class="sec-body">
+      <table class="course-table" style="font-size:13px">
+        <thead>
+          <tr>
+            <th style="min-width:180px">Dimension</th>
+            <th class="inst-col-a" style="min-width:240px">🔵 IIM Ahmedabad</th>
+            <th class="inst-col-b" style="min-width:240px">🔴 IIM Bangalore</th>
+            <th class="inst-col-c" style="min-width:240px">🟢 IIM Calcutta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Year 1 Finance</strong></td>
+            <td class="inst-col-a">Financial Reporting &amp; Analysis; Financial Markets; Costing &amp; Control Systems</td>
+            <td class="inst-col-b">Financial Accounting; Corporate Finance I; Cost &amp; Management Accounting</td>
+            <td class="inst-col-c">Financial Accounting &amp; Reporting; Corporate Finance; Management Accounting; Business Analysis &amp; Valuation</td>
+          </tr>
+          <tr>
+            <td><strong>Year 2 Structure</strong></td>
+            <td class="inst-col-a">Entirely elective; ~173 electives offered across all areas; ~24 finance-specific</td>
+            <td class="inst-col-b">Mix; 45–51 elective credits; ~13 finance electives available</td>
+            <td class="inst-col-c">60–80 total electives; ~15 finance electives in Finance &amp; Control group</td>
+          </tr>
+          <tr>
+            <td><strong>Finance Specialisation</strong></td>
+            <td class="inst-col-a">No formal specialisation; students self-select depth through elective bidding</td>
+            <td class="inst-col-b">No formal finance major; finance electives form an informal concentration</td>
+            <td class="inst-col-c">Finance &amp; Control group electives; students self-design finance concentration</td>
+          </tr>
+          <tr>
+            <td><strong>Signature Finance Track</strong></td>
+            <td class="inst-col-a">Applied Value Investing (AVI) — stock pitch competition style; AIML in Finance (cutting-edge)</td>
+            <td class="inst-col-b">Investments + Risk Management + IB sequence; Global Securities Market (international focus)</td>
+            <td class="inst-col-c">Quantitative Finance + Financial Econometrics + Asset Pricing (strongest quant pedigree)</td>
+          </tr>
+          <tr>
+            <td><strong>Industry Links</strong></td>
+            <td class="inst-col-a">Interactions with Avendus, Kotak, Morgan Stanley alumni; Black Swans crisis case studies</td>
+            <td class="inst-col-b">Strong IBanking alumni; close ties with Bengaluru VC/PE ecosystem</td>
+            <td class="inst-col-c">Strong sell-side / quant finance alumni; Kolkata's financial history embedded in cases</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-box">
+    <div class="sec-header"><h2>🔢 Course Count at a Glance</h2></div>
+    <div class="sec-body">
+      <div id="chart-placeholder" style="display:flex;gap:32px;align-items:flex-end;height:200px;padding:10px 0;border-bottom:2px solid var(--border)">
+        <!-- bar chart via CSS -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <div style="display:flex;align-items:flex-end;gap:4px;height:160px">
+            <div style="width:36px;height:30px;background:var(--iima);border-radius:3px 3px 0 0" title="IIM A Core: 3"></div>
+            <div style="width:36px;height:152px;background:#6699cc;border-radius:3px 3px 0 0" title="IIM A Electives: 24"></div>
+          </div>
+          <div style="font-size:12px;font-weight:700;color:var(--iima)">IIM A</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <div style="display:flex;align-items:flex-end;gap:4px;height:160px">
+            <div style="width:36px;height:30px;background:var(--iimb);border-radius:3px 3px 0 0" title="IIM B Core: 3"></div>
+            <div style="width:36px;height:82px;background:#dd7777;border-radius:3px 3px 0 0" title="IIM B Electives: 13"></div>
+          </div>
+          <div style="font-size:12px;font-weight:700;color:var(--iimb)">IIM B</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <div style="display:flex;align-items:flex-end;gap:4px;height:160px">
+            <div style="width:36px;height:38px;background:var(--iimc);border-radius:3px 3px 0 0" title="IIM C Core: 4"></div>
+            <div style="width:36px;height:95px;background:#66bb88;border-radius:3px 3px 0 0" title="IIM C Electives: 15"></div>
+          </div>
+          <div style="font-size:12px;font-weight:700;color:var(--iimc)">IIM C</div>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-left:20px;align-self:center;line-height:1.8">
+          <div>■ Core (Year 1, compulsory)</div>
+          <div>■ Electives (Year 2, optional)</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:24px;margin-top:14px;font-size:12px;flex-wrap:wrap">
+        <div style="background:var(--iima-bg);border-radius:8px;padding:10px 16px;min-width:160px">
+          <div style="color:var(--iima);font-weight:700;font-size:14px">IIM A: 27</div>
+          <div style="color:var(--muted)">3 core + 24 electives</div>
+        </div>
+        <div style="background:var(--iimb-bg);border-radius:8px;padding:10px 16px;min-width:160px">
+          <div style="color:var(--iimb);font-weight:700;font-size:14px">IIM B: 16</div>
+          <div style="color:var(--muted)">3 core + 13 electives</div>
+        </div>
+        <div style="background:var(--iimc-bg);border-radius:8px;padding:10px 16px;min-width:160px">
+          <div style="color:var(--iimc);font-weight:700;font-size:14px">IIM C: 19</div>
+          <div style="color:var(--muted)">4 core + 15 electives</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== COURSES ====== -->
+<div id="iim-panel-courses" class="panel">
+  <div class="section-box">
+    <div class="sec-header">
+      <h2>📚 Year 1 — Core Finance Courses (Compulsory)</h2>
+      <p>Courses all students must complete regardless of specialisation</p>
+    </div>
+    <div class="sec-body" style="overflow-x:auto">
+      <table class="course-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th class="inst-col-a">🔵 IIM Ahmedabad</th>
+            <th>Key Topics</th>
+            <th class="inst-col-b">🔴 IIM Bangalore</th>
+            <th>Key Topics</th>
+            <th class="inst-col-c">🟢 IIM Calcutta</th>
+            <th>Key Topics</th>
+          </tr>
+        </thead>
+        <tbody id="core-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-box">
+    <div class="sec-header">
+      <h2>📚 Year 2 — Finance Elective Courses</h2>
+      <p>Optional finance courses available for specialisation. Click on a row to see alignment across institutions.</p>
+    </div>
+    <div class="sec-body">
+      <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+        <button class="filter-btn active" onclick="filterElectives('all',this)">All (52)</button>
+        <button class="filter-btn" onclick="filterElectives('markets',this)">💹 Markets &amp; Securities</button>
+        <button class="filter-btn" onclick="filterElectives('corporate',this)">🏢 Corporate Finance</button>
+        <button class="filter-btn" onclick="filterElectives('banking',this)">🏦 Banking &amp; Credit</button>
+        <button class="filter-btn" onclick="filterElectives('quant',this)">📐 Quant &amp; Analytics</button>
+        <button class="filter-btn" onclick="filterElectives('alternatives',this)">🔀 Alternatives &amp; Niche</button>
+      </div>
+      <table class="course-table">
+        <thead>
+          <tr>
+            <th style="min-width:220px">Course</th>
+            <th>Cluster</th>
+            <th class="inst-col-a" style="text-align:center">IIMA</th>
+            <th class="inst-col-b" style="text-align:center">IIMB</th>
+            <th class="inst-col-c" style="text-align:center">IIMC</th>
+            <th>Key Concepts</th>
+          </tr>
+        </thead>
+        <tbody id="elective-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ====== MATRIX ====== -->
+<div id="iim-panel-matrix" class="panel">
+  <div class="section-box">
+    <div class="sec-header">
+      <h2>🗺 Finance Concept Coverage Matrix</h2>
+      <p>How major finance concepts are covered across the three institutions — core vs elective</p>
+    </div>
+    <div class="sec-body">
+      <div class="legend-row">
+        <span class="legend-item"><span class="legend-box" style="background:#d8f3dc;border:1px solid #2d6a4f"></span> All 3 IIMs offer this</span>
+        <span class="legend-item"><span class="legend-box" style="background:#d0e4ff;border:1px solid var(--iima)"></span> Only IIMA</span>
+        <span class="legend-item"><span class="legend-box" style="background:#ffe0e0;border:1px solid var(--iimb)"></span> Only IIMB</span>
+        <span class="legend-item"><span class="legend-box" style="background:#c3f0d0;border:1px solid var(--iimc)"></span> Only IIMC</span>
+        <span class="legend-item"><span class="legend-box" style="background:#e8f0fb;border:1px solid var(--iima)"></span> A+B</span>
+        <span class="legend-item"><span class="legend-box" style="background:#e8f7ed;border:1px solid var(--iimc)"></span> A+C</span>
+        <span class="legend-item"><span class="legend-box" style="background:#fdf0f0;border:1px solid var(--iimb)"></span> B+C</span>
+        <span class="legend-item"><span class="legend-box" style="background:#f5f5f5;border:1px solid #ddd"></span> None</span>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="matrix-table" id="matrix-table"></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== UNIQUE / GAPS ====== -->
+<div id="iim-panel-unique" class="panel">
+  <div class="section-box">
+    <div class="sec-header">
+      <h2>🌟 Signature Courses — Unique to Each Institution</h2>
+      <p>Courses that differentiate each IIM's finance offering and reflect their intellectual identity</p>
+    </div>
+    <div class="sec-body">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+        <div>
+          <div style="font-size:14px;font-weight:700;color:var(--iima);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--iima)">🔵 IIM Ahmedabad Signatures</div>
+          <div id="unique-a"></div>
+        </div>
+        <div>
+          <div style="font-size:14px;font-weight:700;color:var(--iimb);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--iimb)">🔴 IIM Bangalore Signatures</div>
+          <div id="unique-b"></div>
+        </div>
+        <div>
+          <div style="font-size:14px;font-weight:700;color:var(--iimc);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--iimc)">🟢 IIM Calcutta Signatures</div>
+          <div id="unique-c"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-box">
+    <div class="sec-header">
+      <h2>⚠️ Curriculum Gaps across All Three IIMs</h2>
+      <p>Topics absent or under-represented in contemporary finance education — gap exists across all 3 IIMs unless noted</p>
+    </div>
+    <div class="sec-body">
+      <div class="gap-grid" id="gaps-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== IMT COMPARISON ====== -->
+<div id="iim-panel-imt" class="panel">
+  <div class="info-note">
+    <strong>How to read this:</strong> Comparing IMT Hyderabad's Finance Electives (PGDM AY 2025-26, T-IV to T-VI) with the combined IIM A+B+C finance curriculum. ✅ = Covered well &nbsp; 🟡 = Partially / introductory &nbsp; ❌ = Absent
+  </div>
+  <div class="section-box">
+    <div class="sec-header">
+      <h2>⚖️ IMT Hyderabad vs IIM A, B, C — Finance Curriculum Comparison</h2>
+      <p>Topic-by-topic comparison across the four institutions</p>
+    </div>
+    <div class="sec-body" style="overflow-x:auto">
+      <table class="course-table" style="font-size:12px">
+        <thead>
+          <tr>
+            <th style="min-width:180px">Finance Topic / Course Area</th>
+            <th class="inst-col-a" style="text-align:center">IIM A</th>
+            <th class="inst-col-b" style="text-align:center">IIM B</th>
+            <th class="inst-col-c" style="text-align:center">IIM C</th>
+            <th style="background:#fff3e0;text-align:center">IMT Hyd</th>
+            <th style="min-width:200px">Notes</th>
+          </tr>
+        </thead>
+        <tbody id="imt-compare-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-box">
+    <div class="sec-header">
+      <h2>💡 Opportunities for IMT Hyderabad</h2>
+      <p>Areas where IMT can strengthen its Finance programme drawing inspiration from IIM A, B &amp; C</p>
+    </div>
+    <div class="sec-body">
+      <div class="gap-grid" id="imt-opps"></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /content -->
+</div><!-- /view-iim -->
+
+<!-- ===== SHARED MODAL (IMT) ===== -->
+<div class="modal-overlay" id="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
 
 <script>
+// ================================================================
+// VIEW SWITCHER
+// ================================================================
+function switchView(v) {
+  document.getElementById('view-imt').style.display = v==='imt' ? 'block' : 'none';
+  document.getElementById('view-iim').style.display = v==='iim' ? 'block' : 'none';
+  document.getElementById('nav-imt').classList.toggle('active', v==='imt');
+  document.getElementById('nav-iim').classList.toggle('active', v==='iim');
+  window.scrollTo(0,0);
+}
+
+// ================================================================
+// IMT DATA & FUNCTIONS
+// ================================================================
 // ============================================================
 // DATA — PGDM programme only (one course per concept per term)
 // ============================================================
@@ -318,7 +816,7 @@ const COURSES = [
     id:'SA', code:'FIA 24402', term:'T-IV', title:'Security Analysis',
     faculty:'Prof. Nikhil Rastogi',
     sessions:20, stream:'All PGDM streams',
-    topics:['Investment Environment & Financial Markets Structure','Fixed Income Securities — Characteristics, Pricing, Yield, Yield Curve, Risk','EIC Analysis — Economic, Industry & Company Analysis','Discounted Cash Flow Valuation (DDM, H-Model, FCFF)','Relative Valuation — P/E, P/B, EV/EBITDA, Price/Sales'],
+    topics:['Investment Environment — Role & Structure of Financial Markets, Market Participants','Fixed Income Securities — Characteristics, Bond Pricing, Yield Measures, Yield Curve & Risk','EIC Analysis — Economic Analysis, Industry Life Cycle & Competitive Position (Porter\'s 5 Forces)','Company Analysis — Business Model, Return Analysis, Risk & Cash Flow Analysis','Discounted Cash Flow Valuation — DDM, H-Model, FCFF & WACC Estimation','Relative Valuation — P/E, P/B, EV/EBITDA, Price/Sales & Valuation Bands','Project: Industry Analysis, Company Valuation & Buy/Sell Recommendation'],
     assessments:[['Class Participation',20],['Group Project',20],['Mid-Term',20],['End-Term Exam',40]],
     outcomes:['CO1: Role & structure of financial markets','CO2: Fixed income securities analysis','CO3: Economic, industry & company analysis','CO4: DCF valuation of companies','CO5: Relative valuation methods'],
     textbook:'Bodie, Kane, Marcus & Mohanty – Investments, 11th Ed.',
@@ -329,7 +827,7 @@ const COURSES = [
     id:'CB', code:'FIA 24403', term:'T-IV', title:'Commercial Banking',
     faculty:'Dr. Sriharsha Reddy',
     sessions:20, stream:'All PGDM streams',
-    topics:['Overview of Commercial Banking & Financial Intermediation','Credit Function — Credit Management & Appraisal','Short-Term & Long-Term Lending Products','Deposits Function — Types & Pricing Models','Fee-Based Services','Financial Statement Analysis of Banks (HDFC Bank Case)','Basel II, Basel III & Regulatory Framework','Monetary Policy & RBI Regulation','Operational Efficiency & Digital Banking','Ethical Dilemmas in Banking'],
+    topics:['Overview of Commercial Banking — Financial Intermediation & Indian Banking System','Credit Function — Credit Management, Appraisal & Working Capital Finance','Short-Term & Long-Term Lending Products — Fund-Based & Non-Fund-Based','Deposits Function — CASA, Term Deposits & Pricing Models','Fee-Based Services — LC, BG, Remittances, Custodial & Advisory','Financial Statement Analysis of Banks — CAMELS Framework (HDFC Bank Case)','Basel II, Basel III — Capital Adequacy, Liquidity & Leverage Ratios','Monetary Policy, RBI Regulation & SEBI Oversight','Operational Efficiency & Digital Banking — FinTech, NPCI, UPI & Neo-Banks','Ethical Dilemmas in Banking — NPAs, Evergreening & Governance Failures'],
     assessments:[['Quiz-1',20],['Quiz-2',10],['Group Project',20],['Assignment',10],['Comprehensive Exam',40]],
     outcomes:['CO1: Commercial banking functions in India','CO2: Analyse project proposals for funding','CO3: Emerging digital banking trends','CO4: Techniques to evaluate bank performance','CO5: Ethical dilemmas in banking'],
     textbook:'Peter S. Rose & Sylvia Hudgins – Bank Management & Financial Services, McGraw-Hill',
@@ -340,11 +838,11 @@ const COURSES = [
     id:'WM', code:'FIA 24405', term:'T-IV', title:'Wealth Management',
     faculty:'K Naresh Kumar',
     sessions:20, stream:'All PGDM streams',
-    topics:['Introduction to Wealth & Wealth Management — Rich vs. Wealthy','Financial Planning — Goal Setting & Life Stages','Financial Planning Tools — Budgeting, Savings, Investing','Risk Profiling & Fundamentals of Investing','Risk & Return Measures for Asset Allocation','IPS, Asset Allocation & Rebalancing for HNIs','Behavioral Finance — Biases & Heuristics','Tax Planning Considerations'],
+    topics:['Introduction to Wealth & Wealth Management — Rich vs. Wealthy','Financial Planning — Goal Setting, Life Stages & Net Worth Analysis','Financial Planning Tools — Budgeting, Savings, Debt Management & Investing','Risk Profiling & Fundamentals of Investing — Asset Classes & Returns','Risk & Return Measures — Portfolio Risk Profiling for HNIs','Investment Policy Statement (IPS), Asset Allocation & Portfolio Rebalancing','Wealth Management Module — HNI Advisory, Family Office & Estate Planning','Behavioral Finance — Cognitive Biases, Heuristics & Client Behaviour','Tax Planning Considerations — Direct Tax, Capital Gains & Implications'],
     assessments:[['Class Participation',10],['Quiz',10],['Group Project',20],['Mid-Term',20],['End-Term Exam',40]],
     outcomes:['CO1: Key WM concepts','CO2: WM frameworks & investment avenues','CO3: Build investment risk profile & basic portfolio','CO4: Asset allocation strategies','CO5: Financial strategy for HNIs'],
     textbook:'Jack Kapoor et al. – Personal Finance, 7th Ed.; CFA – The New Wealth Management',
-    overlaps:['Risk & Return','Asset Allocation','Behavioral Finance'],
+    overlaps:['Risk & Return','Asset Allocation','Behavioral Finance','Portfolio Risk Analysis'],
     topicTags:['Portfolio','Risk']
   },
   // ---- T-V ----
@@ -374,18 +872,18 @@ const COURSES = [
     id:'PM', code:'FIA 24503', term:'T-V', title:'Portfolio Management',
     faculty:'Prof. Purnima Khemani',
     sessions:20, stream:'All PGDM streams',
-    topics:['Introduction to Investment Marketplace & Participants','Modern Portfolio Theory — Risk, Return & Optimisation','Portfolio Optimisation Using R','Introduction to CAPM','Multi-Factor Models (Fama-French, APT)','Efficient Market Hypothesis (EMH)','Technical Analysis (Practitioner Session)','Portfolio Management Strategies — Active vs. Passive','Portfolio Performance Measures — Sharpe, Treynor, Jensen\'s Alpha','Understanding Mutual Funds','Alternate Investments — PE, Hedge Funds, REITs','Student VIVA'],
+    topics:['Introduction to Investment Marketplace — Markets, Instruments & Participants','Modern Portfolio Theory — Estimation of Portfolio Risk, Return & Diversification','Portfolio Optimisation Using R — Mean-Variance Frontier & Factor Models','Introduction to CAPM — Beta, Systematic Risk & Security Market Line','Multi-Factor Models — Fama-French 3-Factor & Arbitrage Pricing Theory (APT)','Efficient Market Hypothesis (EMH) — Weak, Semi-Strong & Strong Form Tests','Technical Analysis — Charts, Patterns, Indicators (Practitioner Session)','Portfolio Management Strategies — Active vs. Passive Management','Portfolio Performance Measures — Sharpe, Treynor, Jensen\'s Alpha','Understanding Mutual Funds','Alternate Investments — PE, Hedge Funds, REITs','Student VIVA'],
     assessments:[['Class Participation',10],['Offline Quiz (N-1)',15],['VIVA',15],['Mid-Term',20],['Comprehensive Exam',40]],
     outcomes:['CO1: Investment environment & market efficiency','CO2: Principle of diversification','CO3: Asset pricing models (CAPM & factors)','CO4: Alternate investments','CO5: Technical analysis','CO6: Portfolio performance measurement'],
     textbook:'Reilly, Brown & Leeds – Investment Analysis & Portfolio Management',
-    overlaps:['Risk & Return','Asset Allocation','Behavioral Finance'],
+    overlaps:['Risk & Return','Asset Allocation','Behavioral Finance','Portfolio Risk Analysis'],
     topicTags:['Portfolio','Valuation','Risk']
   },
   {
     id:'FISD', code:'FIA 24504', term:'T-V', title:'Fixed Income Securities & Derivatives',
     faculty:'Prof. Sarath Babu',
     sessions:20, stream:'All PGDM streams',
-    topics:['Overview of Fixed Income Markets — G-Sec, Money Markets, Corporate Bonds','Bond Mathematics — Yield Curves, Spot & Forward Rates, Term Structure Theories','Interest Rate Risk Management — Duration, Convexity & Immunisation','Corporate Bonds & Credit Risk Modelling — Credit Spreads','Structured Products — MBS, CMOs','Credit Derivatives — Credit Default Swaps (CDS)','Interest Rate Derivatives — Futures, Swaps, FRAs','Interest Rate Models — Vasicek, Cox-Ingersoll-Ross'],
+    topics:['Overview of Fixed Income Markets — G-Sec, T-Bills, Money Markets & Corporate Bonds','Bond Mathematics — Yield Curves, Spot & Forward Rates, Bootstrap & Term Structure Theories','Interest Rate Risk Management — Duration, Modified Duration, Convexity & Immunisation','Corporate Bonds & Credit Risk Modelling — Credit Spreads & Default Probabilities','Structured Products — Mortgage-Backed Securities (MBS) & Collateralised Mortgage Obligations (CMOs)','Credit Derivatives — Credit Default Swaps (CDS) & Credit Linked Notes','Interest Rate Derivatives — Futures, FRAs, Interest Rate Swaps & Cap/Floor','Interest Rate Models — Vasicek Model & Cox-Ingersoll-Ross (CIR) Model','Case Studies — Union Bank of Switzerland, Royal Dutch Shell (HBS)'],
     assessments:[['Class Participation',10],['Quizzes',10],['Mid-Term',20],['Group Project',20],['Final Exam',40]],
     outcomes:['CO1: Fixed income market structure & instruments','CO2: Bond pricing, yield curve & interest rate risk','CO3: Credit risk & its pricing','CO4: Fixed income derivatives & structured products','CO5: Interest rate models for pricing'],
     textbook:'Veronesi – Fixed Income Securities: Valuation, Risk & Risk Management (2010)',
@@ -397,7 +895,7 @@ const COURSES = [
     id:'IB', code:'FIA 24602', term:'T-VI', title:'Investment Banking',
     faculty:'Mr. Srinivas Peri',
     sessions:20, stream:'All PGDM streams',
-    topics:['Overview & Regulation of Investment Banks','Equity Underwriting & IPO Process','Debt Capital Markets','Mergers & Acquisitions — Reasons, Forms & Synergies','M&A Valuation Techniques','Leveraged Buy-Outs (LBOs) & Private Equity','Structured Products & Innovative Financial Instruments','Venture Capital — Pre/Post Financing Valuation & Term Sheets'],
+    topics:['Overview & Regulation of Investment Banks — Functions, Structure & Regulatory Framework','Equity Underwriting & IPO Process — Book Building, Green Shoe Option & Allotment','Debt Capital Markets — Bond Issuance, Rating & Covenants','Mergers & Acquisitions — Strategic Rationale, Forms, Synergy Analysis & Deal Process','M&A Valuation Techniques — Comparable Company, Precedent Transactions & DCF','Leveraged Buy-Outs (LBOs) — Deal Structure, Debt Capacity & IRR to Sponsors','Structured Products — ABS, CLOs & Innovative Financial Instruments','Venture Capital — Pre/Post Money Valuation, Term Sheets & VC Lifecycle'],
     assessments:[['Class Participation',20],['Group Project',20],['Mid-Term',20],['End-Term Exam',40]],
     outcomes:['CO1: IB functions & regulations','CO2: Mergers & Acquisitions aspects','CO3: Create structured products','CO4: Identify elements of a term sheet','CO5: Effective financial decisions in complex scenarios'],
     textbook:'David P. Stowell – Investment Banking, PE & Hedge Funds (Academic Press, 2012)',
@@ -419,11 +917,11 @@ const COURSES = [
     id:'RA', code:'FIA 24603', term:'T-VI', title:'Risk Analytics',
     faculty:'Dr. Anandarao Suvvari',
     sessions:20, stream:'All PGDM streams',
-    topics:['Introduction to Financial Risk — Types & Relevance','Asymmetric Information & Market Dynamics','Introduction to R — Data Structures, Loading, Manipulation','Data Analysis in R — Packages, Basic Statistics','Econometrics Fundamentals — Regression & Assumptions','Violations of Classical Regression Assumptions & Diagnostics','Univariate Time Series — Stationarity & Ergodicity','Time Series Diagnostics — ACF, Unit Root Tests (in R)','AR & MA Models — Theory & R Implementation','ARMA & ARIMA Models — Forecasting','Volatility Modelling — ARCH & GARCH Processes','Advanced Volatility — GARCH Extensions & Portfolio Risk','Portfolio Risk Analysis — Diversification & Contagion','Time Series Applications — Asset Returns & Market Trends','Panel Data Models — Fixed & Random Effects (in R)','Capstone Project Presentation'],
+    topics:['Introduction to Financial Risk — Types & Relevance','Asymmetric Information, Uncertainty & Market Dynamics','Introduction to R — Data Structures, Loading & Manipulation','Data Analysis in R — Packages, Manipulation & Basic Statistics','Econometrics Fundamentals — Random Variables, Distributions & Regression','Violations of Classical Regression Assumptions & Diagnostics','Univariate Time Series — Stationarity, Ergodicity & Expected Value','Time Series Diagnostics — ACF Plots, White Noise & Unit Root Tests (in R)','AR & MA Models — Theory, Properties & R Implementation','ARMA & ARIMA Models — Model Selection, Forecasting & Financial Data Applications','Volatility Modelling — ARCH & GARCH Processes (Heteroskedasticity)','Advanced Volatility — GARCH Extensions, Forecasting Volatility & Portfolio Risk','Portfolio Risk Analysis — Measuring & Managing Portfolio Risk (Diversification & Contagion)','Time Series Applications in Finance — Modelling Asset Returns & Forecasting Market Trends','Panel Data Models — Fixed Effects, Random Effects & Practical Applications (in R)','Panel Data Models (Contd.) — Advanced Estimation & Case Applications','Practitioner Sessions — Risk Analysis from an Industry Perspective (×2)','Capstone Project Presentation & Peer Review'],
     assessments:[['Class Participation',10],['Quiz',10],['Group Project',20],['Mid-Term',20],['End-Term Exam',40]],
     outcomes:['CO1: Financial risk concepts & types','CO2: Econometrics & time series in finance','CO3: R programming for financial datasets','CO4: Stationarity testing & volatility analysis','CO5: AR/MA/ARIMA/GARCH for forecasting','CO6: Capstone project — integrated risk analysis','CO7: Risk mitigation strategies'],
     textbook:'John C. Hull – Risk Management & Financial Institutions, Wiley Finance',
-    overlaps:['Risk & Return'],
+    overlaps:['Risk & Return','Portfolio Risk Analysis'],
     topicTags:['Risk']
   }
 ];
@@ -493,6 +991,12 @@ const OVERLAPS = [
     note:'The same technique (MC simulation) appears in two courses with different applications. FD uses it for exotic option pricing; PF uses it for project risk analysis. Ensure FD explains the technique fully so PF can reference it as a known tool and focus on the application, avoiding a repeat explanation of the simulation mechanics.'
   },
   {
+    concept:'Portfolio Risk Analysis & Diversification',
+    severity:'med',
+    courses:['CF-I (T-II) — portfolio variance & covariance basics','Wealth Management (T-IV) — HNI risk profiling & asset allocation','Portfolio Management (T-V) — MPT, diversification & performance','Risk Analytics (T-VI) — GARCH-based portfolio risk quantification'],
+    note:'CF-I introduces portfolio risk mathematically (variance, covariance, diversification). WM applies risk profiling for HNI clients. PM covers it fully through MPT, factor models and performance attribution. RA provides the econometric quantification layer via GARCH models and contagion analysis. Good progression — the risk is WM and PM overlapping on "basic portfolio construction for a client." Recommend WM stays advisory/planning-focused and PM focuses on theory and quantitative methods.'
+  },
+  {
     concept:'Credit Risk Analysis',
     severity:'med',
     courses:['Commercial Banking (T-IV) — credit appraisal for lending','Fixed Income Securities & Derivatives (T-V) — credit risk modelling, CDS','Investment Banking (T-VI) — credit assessment in M&A context'],
@@ -520,7 +1024,7 @@ const GAPS = [
 // CONCEPT MAP
 // ============================================================
 const CONCEPTS = [
-  'TVM & DCF','Bond Valuation','Stock Valuation','Capital Budgeting','Risk & Return','WACC / Cost of Capital','Capital Structure (MM)','Dividend Policy','Working Capital Mgmt','Ratio / FSA Basics','Revenue Recognition','Advanced FSA','Fixed Income Markets','Bond Mathematics','Yield Curve & Term Structure','Duration & Convexity','Credit Risk & CDS','MBS & Structured Products','IR Derivatives (Swaps/FRA)','Futures & Forwards','Options Pricing (B-S)','Option Greeks','Exotic Options','Currency Derivatives','FX Exposure Management','Balance of Payments','MNC Finance / Transfer Pricing','Portfolio Optimisation (MPT)','CAPM & Factor Models','EMH & Technical Analysis','Portfolio Performance Metrics','Behavioral Finance','Wealth Planning / IPS','Asset Allocation','Commercial Banking Ops','Credit Appraisal (Banks)','Basel II / III','M&A Valuation','VC & Term Sheets','Project Appraisal (APV)','Project Risk Analysis','Monte Carlo Simulation','Real Options','PPP / Infrastructure','ARIMA Time Series','GARCH / Volatility Models','R Programming','Panel Data Models'
+  'TVM & DCF','Bond Valuation','Stock Valuation','Capital Budgeting','Risk & Return','WACC / Cost of Capital','Capital Structure (MM)','Dividend Policy','Working Capital Mgmt','Ratio / FSA Basics','Revenue Recognition','Advanced FSA','Fixed Income Markets','Bond Mathematics','Yield Curve & Term Structure','Duration & Convexity','Credit Risk & CDS','MBS & Structured Products','IR Derivatives (Swaps/FRA)','Futures & Forwards','Options Pricing (B-S)','Option Greeks','Exotic Options','Currency Derivatives','FX Exposure Management','Balance of Payments','MNC Finance / Transfer Pricing','Portfolio Optimisation (MPT)','CAPM & Factor Models','EMH & Technical Analysis','Portfolio Performance Metrics','Portfolio Risk Analysis','Behavioral Finance','Wealth Planning / IPS','Asset Allocation','Commercial Banking Ops','Credit Appraisal (Banks)','Basel II / III','M&A Valuation','VC & Term Sheets','Project Appraisal (APV)','Project Risk Analysis','Monte Carlo Simulation','Real Options','PPP / Infrastructure','ARIMA Time Series','GARCH / Volatility Models','R Programming','Panel Data Models'
 ];
 
 // 1=primary, 2=secondary, 0=none  — columns: FA CF1 MA CF2 FD SA CB WM IF FSA PM FISD IB PF RA
@@ -558,6 +1062,7 @@ const CM_DATA = [
   [0,  2,  0,  0,  0,  2,  0,  2,  0,  0,  1,  0,  0,  0,  0], // CAPM & Factor Models
   [0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  1,  0,  0,  0,  0], // EMH & Technical Analysis
   [0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  1,  0,  0,  0,  0], // Portfolio Performance Metrics
+  [0,  2,  0,  0,  0,  2,  0,  2,  0,  0,  1,  0,  0,  0,  1], // Portfolio Risk Analysis
   [0,  0,  0,  0,  0,  0,  0,  1,  0,  0,  2,  0,  0,  0,  0], // Behavioral Finance
   [0,  0,  0,  0,  0,  0,  0,  1,  0,  0,  0,  0,  0,  0,  0], // Wealth Planning / IPS
   [0,  0,  0,  0,  0,  0,  0,  1,  0,  0,  1,  0,  0,  0,  0], // Asset Allocation
@@ -785,10 +1290,10 @@ function renderSummary() {
 // TABS
 // ============================================================
 function switchTab(name) {
-  const tabs = document.querySelectorAll('.tab');
+  const tabs = document.querySelectorAll('#view-imt .tab');
   const panels = ['courses','overlaps','gaps','conceptmap','summary'];
   tabs.forEach((t,i) => t.classList.toggle('active', panels[i]===name));
-  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id==='panel-'+name));
+  document.querySelectorAll('#view-imt .panel').forEach(p => p.classList.toggle('active', p.id==='panel-'+name));
 }
 
 // ============================================================
@@ -799,6 +1304,347 @@ renderOverlaps();
 renderGaps();
 renderConceptMap();
 renderSummary();
+
+// ================================================================
+// IIM DATA & FUNCTIONS
+// ================================================================
+// ================================================================
+// DATA
+// ================================================================
+
+const CORE_COURSES = [
+  {
+    a: 'Financial Reporting & Analysis (FRA)', a_topics: 'Financial statements, Ind AS / IFRS, ratio analysis, earnings quality',
+    b: 'Financial Accounting (FA)', b_topics: 'Accounting framework, financial statements, Ind AS, FSA basics',
+    c: 'Financial Accounting & Reporting (FAR)', c_topics: 'Accounting standards, financial statement preparation, Ind AS, revenue recognition'
+  },
+  {
+    a: 'Financial Markets (FM)', a_topics: 'TVM, DCF, risk & return, bonds, stocks, WACC, capital budgeting',
+    b: 'Corporate Finance – I (CF-I)', b_topics: 'TVM, valuation, capital budgeting, NPV/IRR, cost of capital',
+    c: 'Corporate Finance (CF)', c_topics: 'TVM, capital budgeting, cost of capital, capital structure basics, risk & return'
+  },
+  {
+    a: 'Costing & Control Systems (CCS)', a_topics: 'Cost behaviour, CVP, budgeting, variance analysis, ABC',
+    b: 'Cost & Management Accounting (CMA)', b_topics: 'Cost analysis, CVP, budgeting, management control systems',
+    c: 'Management Accounting (MA)', c_topics: 'Cost accounting, marginal costing, budgeting, variance analysis, decision-making'
+  },
+  {
+    a: '—', a_topics: '',
+    b: '—', b_topics: '',
+    c: 'Business Analysis & Valuation (BAV)', c_topics: 'Valuation frameworks, DCF, multiples, FSA for equity valuation'
+  }
+];
+
+const ELECTIVES = [
+  // Markets & Securities
+  { name:'Investments / Security Analysis', cluster:'markets', a:true, b:true, c:true, concepts:'Portfolio theory, CAPM, factor models, equity analysis, EMH' },
+  { name:'Financial Derivatives', cluster:'markets', a:true, b:true, c:true, concepts:'Futures, options, Black-Scholes, hedging, risk management' },
+  { name:'Fixed Income Securities', cluster:'markets', a:true, b:true, c:true, concepts:'Bond pricing, duration, yield curve, credit risk, MBS, interest rate models' },
+  { name:'Portfolio Management', cluster:'markets', a:false, b:false, c:true, concepts:'MPT, active vs passive, performance measurement, Sharpe/Treynor' },
+  { name:'Global Securities Markets', cluster:'markets', a:false, b:true, c:false, concepts:'Global equity markets, cross-border investing, ADRs, market microstructure' },
+  { name:'Applied Value Investing', cluster:'markets', a:true, b:false, c:false, concepts:'Deep value analysis, stock pitch, margin of safety, qualitative moats' },
+  { name:'Asset Pricing / Financial Economics', cluster:'markets', a:false, b:false, c:true, concepts:'Stochastic discount factors, no-arbitrage, consumption CAPM, GRS test' },
+  { name:'Business Applications of Derivatives', cluster:'markets', a:true, b:false, c:false, concepts:'Corporate use of derivatives, hedging strategies, energy & commodity derivatives' },
+
+  // Corporate Finance
+  { name:'Mergers, Acquisitions & Corp. Restructuring', cluster:'corporate', a:true, b:true, c:true, concepts:'M&A valuation, synergies, deal structuring, LBOs, divestitures' },
+  { name:'Corporate Financial Strategy', cluster:'corporate', a:true, b:false, c:false, concepts:'Capital structure, payout policy, financial planning, restructuring decisions' },
+  { name:'Valuation of Firms', cluster:'corporate', a:true, b:true, c:true, concepts:'DCF, EV multiples, sum-of-parts, LBO modelling, relative valuation' },
+  { name:'New Enterprise Financing', cluster:'corporate', a:false, b:true, c:false, concepts:'Venture capital, angel funding, term sheets, startup valuation, growth equity' },
+  { name:'Venture Investing', cluster:'corporate', a:true, b:false, c:false, concepts:'VC fund perspective, deal structuring, portfolio construction, exits' },
+  { name:'International Finance / Global Finance & Trade', cluster:'corporate', a:true, b:true, c:true, concepts:'Exchange rates, FX derivatives, MNC finance, BOP, parity conditions' },
+  { name:'Unlisted Equities & Patient Capital', cluster:'corporate', a:true, b:false, c:false, concepts:'Private markets, family business finance, long-horizon investing' },
+  { name:'Analyzing Start-ups', cluster:'corporate', a:true, b:false, c:false, concepts:'Early-stage valuation, unit economics, cap table, founder dilution' },
+
+  // Banking & Credit
+  { name:'Investment Banking', cluster:'banking', a:false, b:true, c:true, concepts:'Equity/debt capital markets, IPO process, M&A advisory, deal execution' },
+  { name:'Banking & Financial Services / Mgmt of Banks', cluster:'banking', a:true, b:true, c:true, concepts:'Bank balance sheet, NIM, credit appraisal, Basel III, fintech disruption' },
+  { name:'International Banking', cluster:'banking', a:true, b:false, c:false, concepts:'Cross-border banking, SWIFT, correspondent banking, trade finance, LIBOR transition' },
+  { name:'Securities Regulation', cluster:'banking', a:true, b:false, c:false, concepts:'SEBI regulations, insider trading law, disclosure requirements, LODR' },
+  { name:'Corporate Governance', cluster:'banking', a:true, b:true, c:false, concepts:'Board structure, independent directors, shareholder rights, ESG disclosures' },
+  { name:'Microfinance Management', cluster:'banking', a:true, b:false, c:false, concepts:'Microfinance models, SHG-Bank Linkage, NBFC-MFI, social performance' },
+
+  // Quant & Analytics
+  { name:'Finance Analytics', cluster:'quant', a:true, b:false, c:false, concepts:'Python/R for finance, factor investing, quant strategies, data analytics' },
+  { name:'Quantitative Finance / Financial Econometrics', cluster:'quant', a:false, b:false, c:true, concepts:'Time series, ARIMA, GARCH, panel data, risk modelling, empirical asset pricing' },
+  { name:'Optimization Methods in Finance', cluster:'quant', a:true, b:false, c:false, concepts:'Linear/nonlinear programming, portfolio optimization, integer programming' },
+  { name:'AIML in Financial Services', cluster:'quant', a:true, b:false, c:false, concepts:'ML models in credit, NLP for sentiment, robo-advisory, algo trading' },
+
+  // Alternatives & Niche
+  { name:'Real Estate Investment / Valuation', cluster:'alternatives', a:true, b:true, c:false, concepts:'REITs, property valuation, mortgage finance, commercial real estate' },
+  { name:'Asset Backed Securitization', cluster:'alternatives', a:true, b:false, c:false, concepts:'ABS, MBS, CDO structures, waterfall mechanics, credit enhancement' },
+  { name:'Valuation of Real Estate Investments', cluster:'alternatives', a:true, b:false, c:false, concepts:'DCF for real estate, cap rates, property cycles, REITs' },
+  { name:'Black Swans & Gray Rhinos (Crisis Mgmt)', cluster:'alternatives', a:true, b:false, c:false, concepts:'Tail risk, crisis anatomy, systemic risk, regulatory response' },
+  { name:'Risk Management', cluster:'alternatives', a:false, b:true, c:true, concepts:'VaR, CVaR, operational risk, enterprise risk management' },
+  { name:'Financial Statement Analysis', cluster:'alternatives', a:true, b:false, c:false, concepts:'Advanced FSA, earnings quality, fraud detection, creative accounting' },
+  { name:'Personal Finance & Wealth Management', cluster:'alternatives', a:true, b:false, c:false, concepts:'Goal-based planning, insurance, retirement, estate planning, HNI advisory' },
+];
+
+// Concept matrix: [cluster, concept, a_covered, b_covered, c_covered]
+// 1 = covered (core or elective), 0 = not covered
+const MATRIX_DATA = [
+  // Foundational
+  ['Foundation','Financial Accounting / Reporting',1,1,1],
+  ['Foundation','Corporate Finance / TVM / DCF',1,1,1],
+  ['Foundation','Management / Cost Accounting',1,1,1],
+  ['Foundation','Financial Statement Analysis (deep)',1,0,1],
+  ['Foundation','Business Valuation (standalone course)',1,1,1],
+  // Markets
+  ['Markets','Security Analysis / Investments',1,1,1],
+  ['Markets','Derivatives (Futures & Options)',1,1,1],
+  ['Markets','Fixed Income Securities',1,1,1],
+  ['Markets','Portfolio Management / MPT',1,1,1],
+  ['Markets','Asset Pricing Theory',0,0,1],
+  ['Markets','Global / International Securities',1,1,0],
+  ['Markets','Applied Value Investing',1,0,0],
+  // Corporate
+  ['Corporate Finance','Mergers & Acquisitions',1,1,1],
+  ['Corporate Finance','Capital Structure Strategy',1,0,1],
+  ['Corporate Finance','International Finance / MNC',1,1,1],
+  ['Corporate Finance','Venture Capital / Start-up Finance',1,1,0],
+  ['Corporate Finance','Private Equity / Unlisted Assets',1,0,0],
+  // Banking
+  ['Banking','Investment Banking',0,1,1],
+  ['Banking','Banking & Financial Institutions',1,1,1],
+  ['Banking','Corporate Governance',1,1,0],
+  ['Banking','Securities Regulation',1,0,0],
+  ['Banking','Microfinance',1,0,0],
+  // Quant
+  ['Quant & Analytics','Quantitative Finance / Econometrics',1,0,1],
+  ['Quant & Analytics','Finance Analytics (Python/R)',1,0,0],
+  ['Quant & Analytics','AI/ML in Finance',1,0,0],
+  ['Quant & Analytics','Optimization Methods',1,0,0],
+  ['Quant & Analytics','Risk Management (ERM/VaR)',0,1,1],
+  // Alternatives
+  ['Alternatives','Real Estate Finance',1,1,0],
+  ['Alternatives','Securitization / Structured Products',1,0,0],
+  ['Alternatives','Financial Crisis / Tail Risk',1,0,0],
+  ['Alternatives','Wealth Management',1,0,0],
+  ['Alternatives','ESG / Sustainable Finance',0,0,0],
+  ['Alternatives','FinTech / Digital Finance',1,0,0],
+];
+
+const UNIQUE_COURSES = {
+  a: [
+    { name:'Applied Value Investing (AVI)', why:'Stock pitch competition format; teaches how professional value investors analyse businesses. Deeply practical, not found in standard syllabi.' },
+    { name:'AIML in Financial Services', why:'Covers ML models in credit scoring, NLP for earnings calls, robo-advisory and algorithmic trading — reflects IIMA\'s move toward tech-finance frontier.' },
+    { name:'Black Swans & Gray Rhinos', why:'Case-based study of financial crises (2008 GFC, LTCM, Lehman). Builds mental models for managing under radical uncertainty.' },
+    { name:'Microfinance Management', why:'India-specific financial inclusion course. Covers SHG-Bank Linkage, NBFC-MFI regulations, social performance measurement.' },
+    { name:'Optimization Methods in Finance', why:'Operations research meets finance: LP/QP for portfolio optimisation, integer programming for capital budgeting — bridges Ops and Finance.' },
+    { name:'Unlisted Equities & Patient Capital', why:'Covers family businesses, promoter-driven firms, and long-horizon private investing — relevant for India\'s capital markets.' },
+  ],
+  b: [
+    { name:'Global Securities Markets', why:'Focuses on international capital markets, cross-border equity investing, ADRs/GDRs, and global market microstructure — distinct from the standard International Finance course.' },
+    { name:'New Enterprise Financing', why:'Bridges corporate finance and entrepreneurship: term sheets, cap table management, valuation of early-stage firms, bridge financing mechanics.' },
+    { name:'Real Estate Investment Management', why:'Dedicated real estate elective covering commercial property valuation, REIT structures, infrastructure investment — rarely offered at this depth.' },
+  ],
+  c: [
+    { name:'Asset Pricing / Financial Economics', why:'Rigorous theoretical treatment of asset pricing: stochastic discount factors, no-arbitrage pricing, consumption CAPM — strongly quantitative, PhD-level rigor.' },
+    { name:'Quantitative Finance / Financial Econometrics', why:'Time series modelling, GARCH, cointegration, Kalman filters — the strongest quant finance elective among the three IIMs. Reflects IIMC\'s IIT influence.' },
+    { name:'Portfolio Management (dedicated elective)', why:'A standalone portfolio management course covering MPT, active management, alpha generation, and performance attribution — deeper than a sub-topic within investments.' },
+  ]
+};
+
+const GAPS_DATA = [
+  { icon:'🌿', title:'ESG & Sustainable Finance', desc:'Green bonds, ESG investing frameworks, TCFD disclosures, climate risk in portfolios — absent at all three IIMs despite SEBI\'s mandatory BRSR disclosures.', insts:[] },
+  { icon:'₿', title:'Cryptocurrency & Digital Assets', desc:'DeFi, tokenisation, CBDC, crypto asset valuation — not part of any core or standard elective at IIMA, IIMB, or IIMC despite explosive industry growth.', insts:[] },
+  { icon:'📐', title:'Financial Modelling (Structured)', desc:'3-statement modelling, sensitivity analysis, LBO modelling in Excel/Python — typically learned informally through competitions; no structured course at any IIM.', insts:[] },
+  { icon:'🌏', title:'Emerging Market Finance', desc:'India-specific capital markets, domestic PE/VC ecosystem, regulatory environment (SEBI/RBI) in a dedicated comparative course — missing despite all three being Indian institutions.', insts:[] },
+  { icon:'🤖', title:'Algo & Quant Trading (Applied)', desc:'While IIMA offers Finance Analytics and IIMC has Quantitative Finance, a dedicated applied course on systematic trading strategies, backtesting, and execution is absent everywhere.', insts:['IIMA (partial)','IIMC (partial)'] },
+  { icon:'🏭', title:'Infrastructure & Project Finance', desc:'Project finance SPV structures, concession agreements, PPP mechanics — IIMA touches it in AVI context but no dedicated course at any of the three IIMs.', insts:[] },
+  { icon:'🔒', title:'Insurance & Actuarial Finance', desc:'Insurance products, pricing, ALM for insurers — completely absent despite being a major employer of finance graduates.', insts:[] },
+  { icon:'⚖️', title:'Behavioural Finance (dedicated)', desc:'Investor psychology, cognitive biases, market anomalies — touched in Investments courses but no standalone elective at any of the three IIMs.', insts:[] },
+];
+
+const IMT_COMPARE = [
+  { topic:'Financial Accounting', iima:'✅ Core (FRA)', iimb:'✅ Core', iimc:'✅ Core', imt:'✅ Core (T-I)', note:'All aligned; solid foundation.' },
+  { topic:'Corporate Finance (TVM, WACC, Cap Budgeting)', iima:'✅ Core (FM)', iimb:'✅ Core (CF-I)', iimc:'✅ Core (CF)', imt:'✅ Core (T-II, T-III)', note:'All aligned; IMT has CF-I and CF-II split.' },
+  { topic:'Management Accounting', iima:'✅ Core (CCS)', iimb:'✅ Core (CMA)', iimc:'✅ Core (MA)', imt:'✅ Core (T-II)', note:'All aligned.' },
+  { topic:'Security Analysis / Investments', iima:'✅ Elective (AVI)', iimb:'✅ Elective', iimc:'✅ Elective', imt:'✅ Elective (T-IV)', note:'All cover this well.' },
+  { topic:'Financial Derivatives', iima:'✅ Elective (FD)', iimb:'✅ Elective', iimc:'✅ Elective', imt:'✅ Elective (T-IV)', note:'All aligned.' },
+  { topic:'Fixed Income Securities', iima:'✅ Elective (FIS)', iimb:'✅ Elective', iimc:'✅ Elective', imt:'✅ Elective (T-V, FISD)', note:'All aligned; IMT has deep FISD course.' },
+  { topic:'Portfolio Management', iima:'🟡 Within Investments', iimb:'🟡 Within Investments', iimc:'✅ Elective (standalone)', imt:'✅ Elective (T-V)', note:'IIMC and IMT offer standalone; IIM A&B embed it.' },
+  { topic:'Wealth Management', iima:'✅ Elective (PFWM)', iimb:'❌ Not offered', iimc:'❌ Not offered', imt:'✅ Elective (T-IV)', note:'IMT and IIMA offer this; significant gap at IIMB & IIMC.' },
+  { topic:'International Finance', iima:'✅ Elective (GFT)', iimb:'✅ Elective', iimc:'✅ Elective', imt:'✅ Elective (T-V)', note:'All offer this.' },
+  { topic:'Commercial Banking', iima:'✅ Elective (BFS)', iimb:'✅ Elective (MBFI)', iimc:'✅ Elective', imt:'✅ Elective (T-IV)', note:'All cover banking.' },
+  { topic:'Investment Banking', iima:'❌ Not standalone', iimb:'✅ Elective', iimc:'✅ Elective', imt:'✅ Elective (T-VI)', note:'IIMA embeds IB topics in M&A course; IMT has dedicated course.' },
+  { topic:'Mergers & Acquisitions', iima:'✅ Elective (MACR)', iimb:'✅ Elective (MACR)', iimc:'✅ Elective', imt:'🟡 Within IB (T-VI)', note:'IIMs have standalone M&A; IMT covers within IB.' },
+  { topic:'Project Finance', iima:'❌ Not offered', iimb:'❌ Not offered', iimc:'❌ Not offered', imt:'✅ Elective (T-VI)', note:'IMT uniquely offers dedicated Project Finance — a differentiator vs all three IIMs.' },
+  { topic:'Quantitative Finance / Risk Analytics', iima:'✅ Elective (FA)', iimb:'❌ Limited', iimc:'✅ Elective (QF)', imt:'✅ Elective (T-VI, RA)', note:'IMT\'s Risk Analytics (R-based) is on par with IIMC\'s QF offering.' },
+  { topic:'AI/ML in Finance', iima:'✅ Elective (AIML-FS)', iimb:'❌', iimc:'❌', imt:'❌ Gap identified', note:'Only IIMA currently offers this; a gap for IMT, IIMB, and IIMC alike.' },
+  { topic:'ESG / Sustainable Finance', iima:'❌', iimb:'❌', iimc:'❌', imt:'❌', note:'Universally absent — major contemporary gap.' },
+  { topic:'FinTech / Digital Finance', iima:'🟡 Within AIML-FS', iimb:'❌', iimc:'❌', imt:'❌ Gap identified', note:'Emerging area; only IIMA partially covers it.' },
+  { topic:'Corporate Governance', iima:'✅ Elective (CG)', iimb:'✅ Elective', iimc:'❌', imt:'❌ Gap identified', note:'Covered at IIMA &amp; IIMB; absent at IIMC and IMT.' },
+  { topic:'Financial Statement Analysis (advanced)', iima:'✅ Elective (FSA)', iimb:'❌', iimc:'❌', imt:'✅ Elective (T-V, FSA)', note:'IMT and IIMA both have dedicated advanced FSA courses.' },
+  { topic:'Real Estate Finance', iima:'✅ Elective (VREI)', iimb:'✅ Elective (REIM)', iimc:'❌', imt:'🟡 Mentioned in PM gaps', note:'IIMA & IIMB offer this; gap at IIMC and IMT.' },
+  { topic:'Valuation (standalone)', iima:'✅ Elective (VoF)', iimb:'✅ Elective', iimc:'✅ Elective (BAV — core)', imt:'🟡 Embedded in SA, IB', note:'IIMs have standalone valuation courses; IMT covers it across courses.' },
+];
+
+const IMT_OPPS = [
+  { icon:'🤖', title:'Add AI/ML in Finance Module', desc:'IIMA\'s AIML-FS course covers credit scoring with ML, NLP for earnings calls, and robo-advisory. IMT could add a 2-session module to Risk Analytics or create a new T-VI elective targeting fintech careers.' },
+  { icon:'🌿', title:'Introduce ESG / Sustainable Finance', desc:'None of the three IIMs offer this yet — a first-mover opportunity for IMT. Mandatory SEBI BRSR reporting makes this directly placement-relevant. Could be added to Portfolio Management or as standalone T-VI.' },
+  { icon:'⚖️', title:'Standalone Mergers & Acquisitions Course', desc:'IIMA (MACR) and IIMB both offer standalone M&A courses. IMT currently covers M&A within Investment Banking (T-VI). Elevating it to a dedicated elective would deepen deal structuring, regulatory and integration content.' },
+  { icon:'📊', title:'Add Valuation Course (Standalone)', desc:'All three IIMs offer standalone valuation courses (e.g., IIMA\'s Valuation of Firms). IMT covers valuation across Security Analysis and IB. A standalone course would enhance placement competitiveness for equity research and IB roles.' },
+  { icon:'🏗', title:'Leverage Project Finance Advantage', desc:'IMT is the only institution among all four to offer a dedicated Project Finance elective. This should be marketed as a differentiator, especially for infrastructure finance, renewable energy, and development banking careers.' },
+  { icon:'💡', title:'Corporate Governance Elective', desc:'IIMA and IIMB both offer Corporate Governance as an elective. With SEBI\'s LODR and ESG mandates, this is growing in relevance. IMT could integrate this into CF-II or offer as a T-VI module.' },
+];
+
+// ================================================================
+// RENDER FUNCTIONS
+// ================================================================
+
+function renderCore() {
+  document.getElementById('core-table-body').innerHTML = CORE_COURSES.map((r,i)=>`
+    <tr>
+      <td style="color:var(--muted);font-weight:700">${i+1}</td>
+      <td class="inst-col-a"><strong>${r.a}</strong><br><span style="font-size:11px;color:var(--muted)">${r.a_topics}</span></td>
+      <td style="font-size:11px;color:var(--muted)">—</td>
+      <td class="inst-col-b"><strong>${r.b}</strong><br><span style="font-size:11px;color:var(--muted)">${r.b_topics}</span></td>
+      <td style="font-size:11px;color:var(--muted)">—</td>
+      <td class="inst-col-c"><strong>${r.c}</strong><br><span style="font-size:11px;color:var(--muted)">${r.c_topics}</span></td>
+      <td style="font-size:11px;color:var(--muted)">—</td>
+    </tr>`).join('');
+}
+
+function renderElectives(filter) {
+  const data = filter === 'all' ? ELECTIVES : ELECTIVES.filter(e=>e.cluster===filter);
+  const total = data.length;
+  document.querySelector('.filter-btn.active').textContent = document.querySelector('.filter-btn.active').textContent.replace(/\(\d+\)/,'') + `(${total})`;
+
+  document.getElementById('elective-table-body').innerHTML = data.map(e=>{
+    const cell = (val, cls) => val
+      ? `<td class="${cls}" style="text-align:center;font-size:16px">✓</td>`
+      : `<td style="text-align:center;color:#ddd;font-size:12px">—</td>`;
+    const clusterLabel = {markets:'💹 Markets',corporate:'🏢 Corporate',banking:'🏦 Banking',quant:'📐 Quant',alternatives:'🔀 Alt/Niche'}[e.cluster]||e.cluster;
+    const countA = e.a?1:0, countB = e.b?1:0, countC = e.c?1:0;
+    const count = countA+countB+countC;
+    const rowBg = count===3?'background:#f0fff4':count===1?'background:#fafafa':'';
+    return `<tr style="${rowBg}">
+      <td><strong>${e.name}</strong>${count===3?' <span style="font-size:10px;background:#d8f3dc;color:#1a5c38;padding:1px 5px;border-radius:4px;font-weight:600">All 3</span>':count===1?' <span style="font-size:10px;background:#fff3e0;color:#8a4000;padding:1px 5px;border-radius:4px;font-weight:600">Unique</span>':''}</td>
+      <td><span style="font-size:11px;background:#f0f4f8;padding:2px 7px;border-radius:8px">${clusterLabel}</span></td>
+      ${cell(e.a,'inst-col-a')}
+      ${cell(e.b,'inst-col-b')}
+      ${cell(e.c,'inst-col-c')}
+      <td style="font-size:11px;color:var(--muted)">${e.concepts}</td>
+    </tr>`;
+  }).join('');
+}
+
+function filterElectives(f, el) {
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderElectives(f);
+}
+
+function renderMatrix() {
+  const clusters = [...new Set(MATRIX_DATA.map(r=>r[0]))];
+  let html = `<thead><tr>
+    <th class="concept-col" style="text-align:left;min-width:200px">Concept / Topic</th>
+    <th style="background:var(--iima);min-width:80px">IIM A</th>
+    <th style="background:var(--iimb);min-width:80px">IIM B</th>
+    <th style="background:var(--iimc);min-width:80px">IIM C</th>
+    <th style="min-width:80px">Coverage</th>
+  </tr></thead><tbody>`;
+
+  clusters.forEach(cl => {
+    const rows = MATRIX_DATA.filter(r=>r[0]===cl);
+    html += `<tr><td colspan="5" style="background:var(--primary);color:white;font-weight:700;font-size:12px;padding:6px 12px;letter-spacing:0.5px">${cl}</td></tr>`;
+    rows.forEach(([,concept,a,b,c]) => {
+      const sum = a+b+c;
+      let cellClass = sum===0?'cell-none':sum===3?'cell-all':sum===2?(a&&b?'cell-ab':a&&c?'cell-ac':'cell-bc'):(a?'cell-only-a':b?'cell-only-b':'cell-only-c');
+      const coverageLabel = sum===3?'All 3':sum===0?'None':[a?'A':'',b?'B':'',c?'C':''].filter(Boolean).join('+');
+      html += `<tr>
+        <td class="concept-name">${concept}</td>
+        <td style="text-align:center">${a?'<span style="color:#2d6a4f;font-weight:700;font-size:16px">✓</span>':'<span style="color:#ddd">—</span>'}</td>
+        <td style="text-align:center">${b?'<span style="color:#7b1d1d;font-weight:700;font-size:16px">✓</span>':'<span style="color:#ddd">—</span>'}</td>
+        <td style="text-align:center">${c?'<span style="color:#1a5c38;font-weight:700;font-size:16px">✓</span>':'<span style="color:#ddd">—</span>'}</td>
+        <td class="${cellClass}" style="text-align:center;font-weight:600;font-size:12px;border-radius:4px">${coverageLabel}</td>
+      </tr>`;
+    });
+  });
+  html += '</tbody>';
+  document.getElementById('matrix-table').innerHTML = html;
+}
+
+function renderUnique() {
+  ['a','b','c'].forEach(k => {
+    document.getElementById(`unique-${k}`).innerHTML = UNIQUE_COURSES[k].map(c=>`
+      <div style="border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:8px">
+        <div style="font-weight:700;font-size:13px;color:var(--primary);margin-bottom:4px">${c.name}</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.5">${c.why}</div>
+      </div>`).join('');
+  });
+}
+
+function iimRenderGaps() {
+  document.getElementById('gaps-grid').innerHTML = GAPS_DATA.map(g=>`
+    <div class="gap-card">
+      <div class="icon">${g.icon}</div>
+      <div class="title">${g.title}</div>
+      <div class="desc">${g.desc}</div>
+      <div class="insts">${g.insts.length?g.insts.map(i=>`<span class="inst-chip" style="background:#eee;color:#555">${i}</span>`).join(''):'<span style="font-size:11px;color:#c0392b;font-weight:600">❌ Absent at all three IIMs</span>'}</div>
+    </div>`).join('');
+}
+
+function renderIMTCompare() {
+  document.getElementById('imt-compare-body').innerHTML = IMT_COMPARE.map(r=>{
+    const statusColor = (s) => s.startsWith('✅')?'#d8f3dc':s.startsWith('❌')?'#ffe0e0':s.startsWith('🟡')?'#fff3cd':'#f5f5f5';
+    return `<tr>
+      <td><strong>${r.topic}</strong></td>
+      <td class="inst-col-a" style="font-size:11px">${r.iima}</td>
+      <td class="inst-col-b" style="font-size:11px">${r.iimb}</td>
+      <td class="inst-col-c" style="font-size:11px">${r.iimc}</td>
+      <td style="background:#fff3e0;font-size:11px;font-weight:600">${r.imt}</td>
+      <td style="font-size:11px;color:var(--muted)">${r.note}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('imt-opps').innerHTML = IMT_OPPS.map(o=>`
+    <div class="gap-card">
+      <div class="icon">${o.icon}</div>
+      <div class="title">${o.title}</div>
+      <div class="desc">${o.desc}</div>
+    </div>`).join('');
+}
+
+// ================================================================
+// TABS
+// ================================================================
+function showTab(id, el) {
+  document.querySelectorAll('#view-iim .panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('#view-iim .tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('iim-panel-'+id).classList.add('active');
+  el.classList.add('active');
+}
+
+
+
+// ================================================================
+// INIT
+// ================================================================
+renderCore();
+renderElectives('all');
+renderMatrix();
+renderUnique();
+iimRenderGaps();
+renderIMTCompare();
+
+// ================================================================
+// INIT — both views
+// ================================================================
+// IMT init
+renderCards();
+renderOverlaps();
+renderGaps();
+renderConceptMap();
+renderSummary();
+// IIM init
+renderCore();
+renderElectives('all');
+renderMatrix();
+renderUnique();
+iimRenderGaps();
+renderIMTCompare();
 </script>
 </body>
 </html>
